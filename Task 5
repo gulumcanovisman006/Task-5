@@ -1,19 +1,23 @@
-Software Development Life Cycle (SDLC) explained through an Amazon-like program example
+Software Development Life Cycle (SDLC) – Amazon Mini Example
+
+This example shows how SDLC works through a simple Amazon-style application where a user can add products and view them.
+
+
+---
 
 1. Planning
 
-Goal:
-To build a simple web application where users can add and view products, similar to a very small version of Amazon.
+Goal: Build a small web app to manage a product list.
 
 Technologies used:
 
-Python — backend language
+Python
 
-Flask — web framework
+Flask
 
-SQLite — database
+SQLite
 
-HTML — frontend
+HTML
 
 
 
@@ -21,13 +25,13 @@ HTML — frontend
 
 2. Analysis
 
-What should the program do?
+The program will:
 
-Allow users to enter a product name and price.
+Add products with name and price.
 
-Save the data into a database.
+Store them in a database.
 
-Display the products on a web page.
+Display all products on a web page.
 
 
 
@@ -35,7 +39,7 @@ Display the products on a web page.
 
 3. Design
 
-System structure:
+Structure:
 
 User → HTML page → Flask backend → SQLite Database
 
@@ -44,9 +48,7 @@ User → HTML page → Flask backend → SQLite Database
 
 4. Implementation
 
-Here is the full working example.
-
-Project structure
+Project Structure
 
 amazon_mini/
 │
@@ -59,14 +61,17 @@ amazon_mini/
 
 ---
 
-app.py
+File 1: app.py
+
+This is the main Flask application.
+It connects to the database, handles product display and adding new products.
 
 from flask import Flask, render_template, request, redirect
 import sqlite3
 
 app = Flask(__name__)
 
-# Create database
+# Initialize the database
 def init_db():
     conn = sqlite3.connect('products.db')
     c = conn.cursor()
@@ -82,7 +87,7 @@ def init_db():
 
 init_db()
 
-# Home page — display products
+# Route: Home page (shows all products)
 @app.route('/')
 def index():
     conn = sqlite3.connect('products.db')
@@ -92,7 +97,7 @@ def index():
     conn.close()
     return render_template('index.html', products=products)
 
-# Add product page
+# Route: Add new product
 @app.route('/add', methods=['GET', 'POST'])
 def add_product():
     if request.method == 'POST':
@@ -112,7 +117,9 @@ if __name__ == '__main__':
 
 ---
 
-templates/index.html
+File 2: templates/index.html
+
+This page shows the list of all products and a link to add a new one.
 
 <!DOCTYPE html>
 <html>
@@ -121,7 +128,9 @@ templates/index.html
 </head>
 <body>
     <h1>Amazon Mini - Product List</h1>
+
     <a href="/add">Add New Product</a>
+
     <ul>
         {% for product in products %}
             <li>{{ product[1] }} - ${{ product[2] }}</li>
@@ -133,7 +142,9 @@ templates/index.html
 
 ---
 
-templates/add_product.html
+File 3: templates/add_product.html
+
+This page lets the user add a new product.
 
 <!DOCTYPE html>
 <html>
@@ -142,11 +153,13 @@ templates/add_product.html
 </head>
 <body>
     <h1>Add New Product</h1>
+
     <form method="post">
         Product Name: <input type="text" name="name" required><br><br>
         Price: <input type="number" step="0.01" name="price" required><br><br>
         <button type="submit">Add</button>
     </form>
+
     <br>
     <a href="/">Back</a>
 </body>
@@ -157,7 +170,7 @@ templates/add_product.html
 
 5. Testing
 
-Steps to test:
+Steps:
 
 1. Run the app with python app.py.
 
@@ -168,10 +181,10 @@ Steps to test:
 3. Click “Add New Product.”
 
 
-4. Enter a product name and price (for example, iPhone 15, 1200).
+4. Enter a name and price (e.g., iPhone 15, 1200).
 
 
-5. Click “Add” and return to the homepage. You will see the product listed.
+5. Click “Add” and return to the homepage to see the product listed.
 
 
 
@@ -180,39 +193,17 @@ Steps to test:
 
 6. Deployment
 
-You can host this application on Amazon Web Services (AWS) using:
-
-AWS EC2 for the server
-
-AWS RDS for a cloud database
-
-AWS S3 for storing images
-
+This application can be hosted on AWS EC2 (server) and connected to AWS RDS (database) if deployed online.
 
 
 ---
 
 7. Maintenance
 
-In this stage:
+You can expand the app later by adding:
 
-New features can be added (edit, delete, product images, etc.).
+Edit and delete product options.
 
-Security and design can be improved.
+Product images.
 
-
-
----
-
-Summary Table
-
-Phase	Description	Example
-
-Planning	Define the purpose	Product system
-Analysis	Identify requirements	Name, price
-Design	Plan structure	HTML + Flask + DB
-Implementation	Write code	Flask app
-Testing	Check for bugs	localhost testing
-Deployment	Host the app	AWS EC2
-Maintenance	Update features	New functions
-
+Search and filter features.
